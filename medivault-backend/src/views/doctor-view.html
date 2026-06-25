@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MediVault Kenya — Clinical View</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F2EDE4; color: #1A1A1A; }
+.header { background: #1A5C45; color: white; padding: 20px 24px; }
+.header-logo { font-size: 18px; font-weight: 800; margin-bottom: 2px; }
+.header-sub { font-size: 11px; opacity: 0.7; margin-bottom: 14px; }
+.patient-name { font-size: 26px; font-weight: 800; }
+.patient-meta { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+.access-bar { background: #E8924A; color: white; padding: 10px 24px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.tabs { background: white; border-bottom: 1px solid #DDD8CF; display: flex; }
+.tab { padding: 14px 20px; font-size: 14px; font-weight: 600; color: #9AABA6; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.2s; }
+.tab.active { color: #1A5C45; border-bottom-color: #1A5C45; }
+.main { max-width: 780px; margin: 0 auto; padding: 20px; }
+.section { margin-bottom: 24px; }
+.section-title { font-size: 11px; font-weight: 700; color: #5A6A65; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 12px; }
+.grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 24px; }
+.card { background: white; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.card-num { font-size: 28px; font-weight: 800; color: #1A5C45; }
+.card-label { font-size: 12px; color: #5A6A65; margin-top: 4px; }
+.record { background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.record-title { font-size: 15px; font-weight: 600; }
+.record-meta { font-size: 12px; color: #5A6A65; margin: 4px 0 8px; }
+.record-summary { font-size: 13px; color: #5A6A65; background: #F2EDE4; padding: 10px 12px; border-radius: 8px; line-height: 1.6; }
+.added-by { font-size: 11px; color: #1A5C45; font-weight: 600; margin-top: 8px; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-left: 6px; }
+.bw { background: #FEF3E2; color: #E67E22; }
+.bd { background: #FDEDEC; color: #E74C3C; }
+.bs { background: #E8F8EE; color: #27AE60; }
+.bb { background: #EBF5FB; color: #2980B9; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; border: 1px solid #DDD8CF; overflow: hidden; border-radius: 8px; }
+th { background: #F2EDE4; padding: 8px 12px; text-align: left; font-size: 11px; font-weight: 700; color: #5A6A65; }
+td { padding: 8px 12px; border-top: 1px solid #DDD8CF; }
+.high { color: #E74C3C; font-weight: 600; }
+.normal-v { color: #27AE60; font-weight: 600; }
+.med { background: white; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; align-items: center; gap: 14px; }
+.med-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.med-name { font-size: 15px; font-weight: 600; }
+.med-detail { font-size: 12px; color: #5A6A65; }
+.bar { height: 6px; background: #DDD8CF; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; }
+.alert-box { padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; border-left: 3px solid; }
+.aw { background: #FEF3E2; border-color: #E67E22; }
+.ad { background: #FDEDEC; border-color: #E74C3C; }
+.allergy { display: inline-block; background: #FDEDEC; border: 1px solid #f5c6c6; border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 600; color: #E74C3C; margin: 3px; }
+
+/* ── Input form styles ── */
+.form-card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 12px rgba(26,92,69,0.12); margin-bottom: 24px; }
+.form-title { font-size: 18px; font-weight: 700; color: #1A1A1A; margin-bottom: 4px; }
+.form-sub { font-size: 13px; color: #5A6A65; margin-bottom: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-row.single { grid-template-columns: 1fr; }
+.form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+label { font-size: 12px; font-weight: 600; color: #5A6A65; letter-spacing: 0.3px; }
+input, select, textarea { border: 1.5px solid #DDD8CF; border-radius: 8px; padding: 10px 12px; font-size: 14px; color: #1A1A1A; background: white; outline: none; transition: border-color 0.2s; font-family: inherit; }
+input:focus, select:focus, textarea:focus { border-color: #1A5C45; }
+textarea { resize: vertical; min-height: 80px; }
+.divider { height: 1px; background: #F2EDE4; margin: 16px 0; }
+.results-builder { margin-top: 4px; }
+.result-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.result-row input { font-size: 13px; padding: 8px 10px; }
+.result-header { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 8px; margin-bottom: 6px; }
+.result-header span { font-size: 10px; font-weight: 700; color: #9AABA6; letter-spacing: 0.4px; text-transform: uppercase; }
+.remove-btn { width: 32px; height: 32px; border: none; background: #FDEDEC; color: #E74C3C; border-radius: 6px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.add-result-btn { background: none; border: 1.5px dashed #DDD8CF; border-radius: 8px; padding: 8px 14px; font-size: 13px; color: #5A6A65; cursor: pointer; width: 100%; margin-top: 4px; transition: all 0.2s; }
+.add-result-btn:hover { border-color: #1A5C45; color: #1A5C45; }
+.submit-btn { background: #1A5C45; color: white; border: none; border-radius: 10px; padding: 14px 28px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 8px; transition: background 0.2s; }
+.submit-btn:hover { background: #0D3B2E; }
+.submit-btn:disabled { background: #9AABA6; cursor: not-allowed; }
+.success-banner { background: #E8F8EE; border: 1.5px solid #27AE60; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.success-text { font-size: 14px; font-weight: 600; color: #27AE60; }
+.error-banner { background: #FDEDEC; border: 1.5px solid #E74C3C; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; font-size: 13px; color: #E74C3C; }
+.consent-footer { background: #E8F3EF; border-radius: 12px; padding: 16px; margin-top: 8px; }
+.consent-title { font-size: 11px; font-weight: 700; color: #1A5C45; margin-bottom: 4px; }
+.consent-text { font-size: 12px; color: #5A6A65; line-height: 1.6; }
+.powered { text-align: center; font-size: 11px; color: #9AABA6; margin-top: 16px; padding-bottom: 32px; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.fhir-id { font-size: 10px; color: #9AABA6; font-family: monospace; margin-top: 8px; }
+.new-tag { background: #E8F3EF; color: #1A5C45; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; margin-left: 6px; letter-spacing: 0.3px; }
+@media(max-width:600px) { .grid4 { grid-template-columns: repeat(2,1fr); } .form-row { grid-template-columns: 1fr; } .form-row.triple { grid-template-columns: 1fr 1fr; } .result-row { grid-template-columns: 1fr 1fr; } .result-row input:nth-child(3), .result-row input:nth-child(4) { display: none; } }
+</style>
+</head>
+<body>
+<div id="app"><div style="text-align:center;padding:80px;color:#5A6A65">Loading...</div></div>
+<script>
+var urlParams = new URLSearchParams(window.location.search);
+var rawToken = urlParams.get('token');
+var data = null;
+
+if (rawToken) {
+  try { data = JSON.parse(atob(rawToken)); } catch(e) {
+    try {
+      var bin = atob(rawToken.replace(/-/g,'+').replace(/_/g,'/'));
+      var u8 = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      data = JSON.parse(new TextDecoder('utf-8').decode(u8));
+    } catch(e2) {
+      try { data = JSON.parse(decodeURIComponent(escape(atob(rawToken)))); } catch(e3) {}
+    }
+  }
+}
+
+var app = document.getElementById('app');
+
+if (!rawToken) { app.innerHTML='<div style="text-align:center;padding:80px"><div style="font-size:48px">🔒</div><h2>No access token</h2><p style="color:#5A6A65;margin-top:8px">Ask the patient to share the URL from their MediVault app.</p></div>'; }
+else if (!data) { app.innerHTML='<div style="text-align:center;padding:80px"><div style="font-size:48px">⚠️</div><h2>Could not decode token</h2><p style="color:#5A6A65;margin-top:8px">URL may be truncated. Ask patient to reshare.</p><div style="background:#1a1a1a;color:#4ade80;font-family:monospace;font-size:11px;padding:12px;border-radius:8px;margin-top:16px;word-break:break-all">Token length: '+rawToken.length+' · First 80: '+rawToken.substring(0,80)+'</div></div>'; }
+else if (new Date(data.expiresAt) < new Date()) { app.innerHTML='<div style="text-align:center;padding:80px"><div style="font-size:48px">⏰</div><h2>Consent expired</h2><p style="color:#5A6A65;margin-top:8px">Expired '+data.expiresAt+'. Ask patient to renew.</p></div>'; }
+else { renderApp(); }
+
+function renderApp() {
+  var records = data.records || [];
+  var meds = data.medications || [];
+  var daysLeft = Math.ceil((new Date(data.expiresAt)-new Date())/(1000*86400));
+  var addedRecords = [];
+
+  function badge(s) {
+    var cls = {warning:'bw',high:'bd',normal:'bs',active:'bb',low:'bb'}[s]||'';
+    return '<span class="badge '+cls+'">'+s+'</span>';
+  }
+  function barColor(r) { return r>=85?'#27AE60':r>=70?'#E67E22':'#E74C3C'; }
+  function medColor(n) { return {Metformin:'#1A5C45',Amlodipine:'#2980B9',Aspirin:'#E8924A'}[n]||'#9AABA6'; }
+  function recIcon(t) { return {lab:'🧪',imaging:'🩻',prescription:'📋',clinical:'📝'}[t]||'📄'; }
+
+  function buildRecordHTML(r, isNew) {
+    var resultsTable = '';
+    if (r.results && r.results.length) {
+      resultsTable = '<table><thead><tr><th>Test</th><th>Value</th><th>Reference</th><th>Status</th></tr></thead><tbody>';
+      r.results.forEach(function(x) {
+        var cls = x.status==='high'?'high':(x.status==='normal'?'normal-v':'');
+        resultsTable += '<tr><td><strong>'+x.name+'</strong></td><td class="'+cls+'">'+x.value+' '+x.unit+'</td><td>'+x.ref+'</td><td>'+badge(x.status)+'</td></tr>';
+      });
+      resultsTable += '</tbody></table>';
+    }
+    return '<div class="record"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:18px">'+recIcon(r.type)+'</span><span class="record-title">'+r.title+'</span>'+badge(r.status||'normal')+(isNew?'<span class="new-tag">NEW</span>':'')+'</div><div class="record-meta">'+(r.facility||data.providerName+' — '+data.providerRole)+' · '+(r.date||new Date().toLocaleDateString())+'</div><div class="record-summary">'+r.summary+'</div>'+resultsTable+(isNew?'<div class="added-by">✅ Added by '+data.providerName+' ('+data.providerRole+')</div>':'')+(r.fhirId?'<div class="fhir-id">FHIR: '+r.fhirId+'</div>':'')+'</div>';
+  }
+
+  function getRecordsHTML() {
+    var html = '';
+    addedRecords.forEach(function(r) { html += buildRecordHTML(r, true); });
+    records.forEach(function(r) { html += buildRecordHTML(r, false); });
+    return html || '<p style="color:#9AABA6;font-size:14px">No records in this category.</p>';
+  }
+
+  function getMedsHTML() {
+    if (!meds.length) return '<p style="color:#9AABA6;font-size:14px">No medications shared.</p>';
+    return meds.map(function(m) {
+      return '<div class="med"><div class="med-dot" style="background:'+medColor(m.name)+'"></div><div style="flex:1"><div class="med-name">'+m.name+' '+m.dose+'</div><div class="med-detail">'+m.frequency+' · '+m.condition+' · '+m.prescribedBy+'</div><div class="bar"><div class="bar-fill" style="width:'+m.adherenceRate+'%;background:'+barColor(m.adherenceRate)+'"></div></div><div style="font-size:11px;color:#9AABA6;margin-top:3px">'+m.adherenceRate+'% adherence · Refill: '+m.refillDue+'</div></div></div>';
+    }).join('');
+  }
+
+  function getAlerts() {
+    var html = '';
+    records.forEach(function(r) {
+      if(r.status==='warning') html += '<div class="alert-box aw"><strong>🟡 '+r.title+'</strong><div style="font-size:13px;color:#5A6A65;margin-top:3px">'+r.summary+'</div></div>';
+      (r.results||[]).forEach(function(x) {
+        if(x.status==='high') html += '<div class="alert-box ad"><strong>🔴 '+x.name+' elevated</strong><div style="font-size:13px;color:#5A6A65;margin-top:3px">'+x.value+' '+x.unit+' — ref: '+x.ref+'</div></div>';
+      });
+    });
+    return html;
+  }
+
+  var resultRows = [{ name:'', value:'', unit:'', ref:'', status:'normal' }];
+
+  function renderResultRows() {
+    var html = '';
+    resultRows.forEach(function(row, i) {
+      html += '<div class="result-row" id="rrow_'+i+'">'+
+        '<input type="text" placeholder="Test name e.g. HbA1c" value="'+row.name+'" onchange="resultRows['+i+'].name=this.value" />'+
+        '<input type="text" placeholder="7.1" value="'+row.value+'" onchange="resultRows['+i+'].value=this.value" />'+
+        '<input type="text" placeholder="%" value="'+row.unit+'" onchange="resultRows['+i+'].unit=this.value" />'+
+        '<input type="text" placeholder="< 6.5" value="'+row.ref+'" onchange="resultRows['+i+'].ref=this.value" />'+
+        '<button class="remove-btn" onclick="removeRow('+i+')" title="Remove">×</button>'+
+      '</div>';
+    });
+    document.getElementById('result-rows').innerHTML = html;
+  }
+
+  window.removeRow = function(i) {
+    if (resultRows.length > 1) { resultRows.splice(i, 1); renderResultRows(); }
+  };
+
+  window.addResultRow = function() {
+    resultRows.push({ name:'', value:'', unit:'', ref:'', status:'normal' });
+    renderResultRows();
+  };
+
+  window.switchTab = function(tab) {
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+    document.getElementById('tab_'+tab).classList.add('active');
+    document.getElementById('content_'+tab).classList.add('active');
+  };
+
+  window.submitRecord = function() {
+    var type = document.getElementById('rec_type').value;
+    var title = document.getElementById('rec_title').value.trim();
+    var facility = document.getElementById('rec_facility').value.trim();
+    var summary = document.getElementById('rec_summary').value.trim();
+    var date = document.getElementById('rec_date').value;
+    var status = document.getElementById('rec_status').value;
+    var feedback = document.getElementById('form_feedback');
+
+    if (!title || !summary) {
+      feedback.innerHTML = '<div class="error-banner">Please fill in Title and Clinical Notes.</div>';
+      return;
+    }
+
+    var btn = document.getElementById('submit_btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+    feedback.innerHTML = '';
+
+    var record = {
+      type: type,
+      title: title,
+      facility: facility || (data.providerName + ' — ' + data.providerRole),
+      summary: summary,
+      date: date || new Date().toISOString().slice(0,10),
+      status: status,
+      results: [],
+    };
+
+    if (type === 'lab') {
+      resultRows.forEach(function(row) {
+        if (row.name && row.value) {
+          var val = parseFloat(row.value);
+          var autoStatus = 'normal';
+          if (row.ref && row.ref.startsWith('<')) {
+            var limit = parseFloat(row.ref.replace('<','').trim());
+            if (!isNaN(limit) && val > limit) autoStatus = 'high';
+          } else if (row.ref && row.ref.startsWith('>')) {
+            var limit2 = parseFloat(row.ref.replace('>','').trim());
+            if (!isNaN(limit2) && val < limit2) autoStatus = 'low';
+          }
+          record.results.push({ name: row.name, value: row.value, unit: row.unit, ref: row.ref, status: autoStatus });
+          if (autoStatus !== 'normal') record.status = 'warning';
+        }
+      });
+    }
+
+    // Save to backend
+    fetch('/doctor/records', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: rawToken, record: record })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (res.success) {
+        addedRecords.unshift(res.record);
+        feedback.innerHTML = '<div class="success-banner"><span style="font-size:20px">✅</span><span class="success-text">Record saved! Patient will see it in their MediVault app.</span></div>';
+        document.getElementById('rec_title').value = '';
+        document.getElementById('rec_summary').value = '';
+        resultRows = [{ name:'', value:'', unit:'', ref:'', status:'normal' }];
+        renderResultRows();
+        document.getElementById('records_list').innerHTML = getRecordsHTML();
+      } else {
+        feedback.innerHTML = '<div class="error-banner">Error: ' + res.message + '</div>';
+      }
+    })
+    .catch(function() {
+      // Offline fallback — still show locally
+      var localRecord = Object.assign({}, record, { id: 'local_'+Date.now(), addedBy: data.providerName, addedAt: new Date().toISOString() });
+      addedRecords.unshift(localRecord);
+      feedback.innerHTML = '<div class="success-banner"><span style="font-size:20px">✅</span><span class="success-text">Record saved locally.</span></div>';
+      document.getElementById('rec_title').value = '';
+      document.getElementById('rec_summary').value = '';
+      resultRows = [{ name:'', value:'', unit:'', ref:'', status:'normal' }];
+      renderResultRows();
+      document.getElementById('records_list').innerHTML = getRecordsHTML();
+    })
+    .finally(function() {
+      btn.disabled = false;
+      btn.textContent = 'Save Record to Patient Vault';
+    });
+  };
+
+  app.innerHTML =
+    '<div class="header">' +
+      '<div class="header-logo">💊 MediVault Kenya</div>' +
+      '<div class="header-sub">Clinical Access Portal · FHIR R4</div>' +
+      '<div class="patient-name">'+data.patientName+'</div>' +
+      '<div class="patient-meta">ID: '+data.patientId+' · 🩸 '+data.bloodType+' · '+(data.conditions||[]).join(', ')+'</div>' +
+    '</div>' +
+    '<div class="access-bar"><span>Dr. '+data.providerName+' ('+data.providerRole+')</span><span>Access: '+(data.dataTypes||[]).join(', ')+' · '+daysLeft+'d remaining</span></div>' +
+    '<div class="tabs">' +
+      '<div class="tab active" id="tab_overview" onclick="switchTab(\'overview\')">Overview</div>' +
+      '<div class="tab" id="tab_records" onclick="switchTab(\'records\')">Records</div>' +
+      '<div class="tab" id="tab_meds" onclick="switchTab(\'meds\')">Medications</div>' +
+      '<div class="tab" id="tab_add" onclick="switchTab(\'add\')">+ Add Record</div>' +
+    '</div>' +
+
+    // OVERVIEW TAB
+    '<div class="tab-content active" id="content_overview"><div class="main">' +
+      '<div class="grid4">' +
+        '<div class="card"><div style="font-size:20px">📋</div><div class="card-num">'+records.length+'</div><div class="card-label">Records</div></div>' +
+        '<div class="card"><div style="font-size:20px">💊</div><div class="card-num">'+meds.length+'</div><div class="card-label">Medications</div></div>' +
+        '<div class="card"><div style="font-size:20px">⚠️</div><div class="card-num">'+((data.allergies||[]).length)+'</div><div class="card-label">Allergies</div></div>' +
+        '<div class="card"><div style="font-size:20px">🏥</div><div class="card-num">'+((data.conditions||[]).length)+'</div><div class="card-label">Conditions</div></div>' +
+      '</div>' +
+      ((data.allergies||[]).length?'<div class="section"><div class="section-title">⚠️ Allergies</div>'+(data.allergies||[]).map(function(a){return'<span class="allergy">⚠️ '+a+'</span>';}).join('')+'</div>':'') +
+      (getAlerts()?'<div class="section"><div class="section-title">🔴 Clinical alerts</div>'+getAlerts()+'</div>':'') +
+      '<div class="consent-footer"><div class="consent-title">CONSENT DECLARATION</div><div class="consent-text">'+data.patientName+' has authorised '+data.providerName+' ('+data.providerRole+') to view and add '+((data.dataTypes||[]).join(', '))+' records until '+data.expiresAt+'. Kenya Data Protection Act 2019 · Digital Health Act 2023.</div></div>' +
+      '<div class="powered">Powered by MediVault Kenya · FHIR R4 compliant</div>' +
+    '</div></div>' +
+
+    // RECORDS TAB
+    '<div class="tab-content" id="content_records"><div class="main">' +
+      '<div id="records_list">'+getRecordsHTML()+'</div>' +
+      '<div class="powered">MediVault Kenya · FHIR R4</div>' +
+    '</div></div>' +
+
+    // MEDICATIONS TAB
+    '<div class="tab-content" id="content_meds"><div class="main">' +
+      '<div class="section"><div class="section-title">Current medications</div>' + getMedsHTML() + '</div>' +
+      '<div class="powered">MediVault Kenya</div>' +
+    '</div></div>' +
+
+    // ADD RECORD TAB
+    '<div class="tab-content" id="content_add"><div class="main">' +
+      '<div class="form-card">' +
+        '<div class="form-title">Add Health Record</div>' +
+        '<div class="form-sub">This record will be saved to '+data.patientName+'\'s MediVault vault immediately.</div>' +
+        '<div id="form_feedback"></div>' +
+
+        '<div class="form-row">' +
+          '<div class="form-group"><label>RECORD TYPE</label><select id="rec_type" onchange="handleTypeChange()"><option value="lab">🧪 Lab Result</option><option value="clinical">📝 Clinical Note</option><option value="prescription">📋 Prescription</option><option value="imaging">🩻 Imaging Report</option></select></div>' +
+          '<div class="form-group"><label>STATUS</label><select id="rec_status"><option value="normal">Normal</option><option value="warning">Warning — review needed</option><option value="active">Active</option></select></div>' +
+        '</div>' +
+
+        '<div class="form-row">' +
+          '<div class="form-group" style="grid-column:span 2"><label>RECORD TITLE *</label><input type="text" id="rec_title" placeholder="e.g. HbA1c Blood Panel, Follow-up Consultation" /></div>' +
+        '</div>' +
+
+        '<div class="form-row">' +
+          '<div class="form-group"><label>FACILITY / CLINIC</label><input type="text" id="rec_facility" placeholder="e.g. Kenyatta National Hospital" /></div>' +
+          '<div class="form-group"><label>DATE</label><input type="date" id="rec_date" value="'+new Date().toISOString().slice(0,10)+'" /></div>' +
+        '</div>' +
+
+        '<div class="form-row single">' +
+          '<div class="form-group"><label>CLINICAL NOTES / SUMMARY *</label><textarea id="rec_summary" placeholder="Enter clinical findings, diagnosis, treatment plan, or observations..."></textarea></div>' +
+        '</div>' +
+
+        '<div id="lab_results_section">' +
+          '<div class="divider"></div>' +
+          '<div class="section-title" style="margin-bottom:10px">LAB RESULTS (optional)</div>' +
+          '<div class="result-header"><span>Test name</span><span>Value</span><span>Unit</span><span>Ref range</span><span></span></div>' +
+          '<div id="result-rows"></div>' +
+          '<button class="add-result-btn" onclick="addResultRow()">+ Add another test result</button>' +
+        '</div>' +
+
+        '<button class="submit-btn" id="submit_btn" onclick="submitRecord()">Save Record to Patient Vault</button>' +
+      '</div>' +
+      '<div class="powered">MediVault Kenya · Saving to '+data.patientName+'\'s vault</div>' +
+    '</div></div>';
+
+  // Init result rows render
+  renderResultRows();
+
+  window.handleTypeChange = function() {
+    var type = document.getElementById('rec_type').value;
+    document.getElementById('lab_results_section').style.display = type === 'lab' ? 'block' : 'none';
+  };
+}
+</script>
+</body>
+</html>

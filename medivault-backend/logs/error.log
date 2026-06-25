@@ -1,0 +1,40 @@
+2026-06-01 12:32:53 [error]: MongoDB connection attempt 1/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-01 12:33:01 [error]: MongoDB connection attempt 2/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-01 12:33:12 [error]: MongoDB connection attempt 3/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-01 12:33:26 [error]: MongoDB connection attempt 4/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-01 12:33:43 [error]: MongoDB connection attempt 5/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-01 12:50:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:51:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:52:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:53:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:54:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:55:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:56:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:57:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:58:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 12:59:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 13:00:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 13:00:05 [error]: Missed dose cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 13:01:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-01 13:02:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-02 11:14:51 [error]: MongoDB connection attempt 1/5 failed: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/
+2026-06-02 11:15:00 [error]: MongoDB connection attempt 2/5 failed: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/
+2026-06-02 11:15:11 [error]: MongoDB connection attempt 3/5 failed: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/
+2026-06-02 11:15:25 [error]: MongoDB connection attempt 4/5 failed: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/
+2026-06-02 11:15:42 [error]: MongoDB connection attempt 5/5 failed: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/
+2026-06-02 11:37:05 [error]: Medication reminder cron error: connection 2 to 65.62.241.179:27017 timed out
+2026-06-03 14:29:56 [error]: MongoDB connection attempt 1/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-03 14:30:04 [error]: MongoDB connection attempt 2/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-03 14:30:15 [error]: MongoDB connection attempt 3/5 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-03 16:14:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:15:05 [error]: Medication reminder cron error: getaddrinfo ENOTFOUND ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:16:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:17:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:18:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:19:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:20:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:21:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:22:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:23:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:24:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
+2026-06-03 16:25:05 [error]: Medication reminder cron error: getaddrinfo EAI_AGAIN ac-8b47nxa-shard-00-00.ypvixdp.mongodb.net
