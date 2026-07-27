@@ -134,4 +134,4 @@ Then use `fetch` or `axios` with `Authorization: Bearer <token>` header.
 
 ---
 
-*Karanja David Ngari — CIT-227-006/2022 — Multimedia University of Kenya*
+
